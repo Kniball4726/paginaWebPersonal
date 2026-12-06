@@ -91,7 +91,7 @@ export function ClientFieldsGroup({
           type="text"
           autoComplete="organization"
           className={styles.control}
-          placeholder="Nombre de tu empresa, startup o iniciativa"
+          placeholder="Ej. Estudio Norte o proyecto propio"
           value={values.company}
           onChange={(event) => onChange('company', event.target.value)}
           onBlur={() => onBlur('company')}

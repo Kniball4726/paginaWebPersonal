@@ -5,6 +5,7 @@
   --color-surface: #0f1623;
   --color-surface-elevated: #162033;
   --color-surface-glass: rgba(15, 22, 35, 0.78);
+  --color-reading-scrim: color-mix(in srgb, var(--color-bg) 80%, transparent);
   --color-form-surface: rgba(11, 17, 29, 0.42);
   --color-input-bg: rgba(9, 13, 20, 0.32);
   --color-input-bg-focus: rgba(15, 22, 35, 0.56);
@@ -51,6 +52,7 @@
 
   /* Escalas y geometría */
   --container-max: 72rem;
+  --header-offset: 5.5rem;
   --gutter: clamp(1rem, 4vw, 2.75rem);
   --gutter-left: max(var(--gutter), env(safe-area-inset-left));
   --gutter-right: max(var(--gutter), env(safe-area-inset-right));
@@ -67,6 +69,7 @@
   --color-surface: #ffffff;
   --color-surface-elevated: #e8eef6;
   --color-surface-glass: rgba(255, 255, 255, 0.84);
+  --color-reading-scrim: color-mix(in srgb, var(--color-bg) 84%, transparent);
   --color-form-surface: rgba(255, 255, 255, 0.54);
   --color-input-bg: rgba(255, 255, 255, 0.58);
   --color-input-bg-focus: rgba(255, 255, 255, 0.88);

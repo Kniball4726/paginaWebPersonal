@@ -20,6 +20,18 @@
   display: grid;
   gap: 0.9rem;
   min-width: 0;
+  padding: 0.85rem 1rem;
+  margin-left: -1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-reading-scrim);
+  backdrop-filter: blur(8px);
+}
+
+@media (min-width: 921px) {
+  .introColumn {
+    position: sticky;
+    top: var(--header-offset);
+  }
 }
 
 .heading {
@@ -62,6 +74,11 @@
 @media (max-width: 920px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .introColumn {
+    margin-left: 0;
+    padding: 0.75rem 0.85rem;
   }
 
   .heading,

@@ -14,11 +14,6 @@
   color: var(--color-ink);
 }
 
-.required {
-  color: var(--color-accent);
-  font-weight: 600;
-}
-
 .optional {
   font-family: var(--font-sans);
   font-size: 0.79rem;

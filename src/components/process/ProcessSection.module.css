@@ -45,8 +45,8 @@
 .githubLink {
   display: inline-flex;
   align-items: center;
-  min-height: 2.6rem;
-  padding: 0.45rem 0.95rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   background-color: var(--color-surface-glass);
@@ -118,7 +118,11 @@
 .stepBody {
   display: grid;
   gap: 0.55rem;
-  padding-right: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  margin-left: -0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-reading-scrim);
+  backdrop-filter: blur(6px);
 }
 
 .title {
@@ -168,7 +172,8 @@
   }
 
   .stepBody {
-    padding: 0.2rem 0 1.75rem;
+    margin-left: 0;
+    padding: 0.35rem 0.65rem 1.75rem;
   }
 
   .step:last-child .stepBody {

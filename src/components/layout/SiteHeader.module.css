@@ -1,6 +1,6 @@
 .skipLink {
-  position: absolute;
-  top: -100%;
+  position: fixed;
+  top: 0.75rem;
   left: 1rem;
   z-index: 100;
   padding: 0.65rem 1rem;
@@ -10,10 +10,12 @@
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
+  transform: translateY(-220%);
+  transition: transform var(--transition-fast);
 }
 
 .skipLink:focus {
-  top: 0.75rem;
+  transform: translateY(0);
 }
 
 .header {
@@ -67,14 +69,6 @@
   background-color: var(--color-accent-soft);
   transform: rotate(45deg);
   flex-shrink: 0;
-}
-
-.role {
-  font-size: 0.86rem;
-  color: var(--color-ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .controls {
@@ -156,12 +150,6 @@
 .menuButton:hover {
   border-color: var(--color-accent);
   background-color: var(--color-surface-elevated);
-}
-
-@media (max-width: 960px) {
-  .role {
-    display: none;
-  }
 }
 
 @media (max-width: 720px) {

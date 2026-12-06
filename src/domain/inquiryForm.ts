@@ -29,6 +29,17 @@ export {
 
 export type InquiryFieldName = keyof ProjectInquiryValues;
 
+export const INQUIRY_FIELD_ORDER: readonly InquiryFieldName[] = [
+  'developmentType',
+  'projectStage',
+  'timeline',
+  'preferredStack',
+  'projectDetails',
+  'clientName',
+  'clientEmail',
+  'company',
+];
+
 export type InquiryFieldErrors = Partial<Record<InquiryFieldName, string>>;
 
 export type InquiryValidationResult =

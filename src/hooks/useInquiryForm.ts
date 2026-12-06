@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   DEFAULT_INQUIRY_VALUES,
+  INQUIRY_FIELD_ORDER,
   validateInquiryForm,
   type DevelopmentType,
   type InquiryFieldErrors,
@@ -36,17 +37,6 @@ export interface UseInquiryFormResult {
   readonly submit: () => Promise<SubmitOutcome>;
   readonly reset: () => void;
 }
-
-const FIELD_ORDER: readonly InquiryFieldName[] = [
-  'clientName',
-  'clientEmail',
-  'company',
-  'developmentType',
-  'projectStage',
-  'timeline',
-  'preferredStack',
-  'projectDetails',
-];
 
 export function useInquiryForm(
   selectedDevelopmentType?: DevelopmentType,
@@ -87,7 +77,7 @@ export function useInquiryForm(
     }
 
     const filtered: InquiryFieldErrors = {};
-    for (const field of FIELD_ORDER) {
+    for (const field of INQUIRY_FIELD_ORDER) {
       if (touchedFields[field] && allErrors[field]) {
         filtered[field] = allErrors[field];
       }
@@ -116,7 +106,7 @@ export function useInquiryForm(
     const result = validateInquiryForm(values);
 
     if (!result.valid) {
-      const firstInvalidField = FIELD_ORDER.find((field) => Boolean(result.errors[field]));
+      const firstInvalidField = INQUIRY_FIELD_ORDER.find((field) => Boolean(result.errors[field]));
       return { valid: false, firstInvalidField };
     }
 

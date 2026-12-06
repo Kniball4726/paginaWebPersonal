@@ -10,6 +10,13 @@
   backdrop-filter: blur(12px);
 }
 
+@media (min-width: 961px) {
+  .card {
+    position: sticky;
+    top: var(--header-offset);
+  }
+}
+
 .body {
   display: grid;
   gap: 0.85rem;

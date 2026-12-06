@@ -8,7 +8,7 @@ Registro persistente de decisiones arquitectónicas, contexto del dominio y apre
 - **Titular:** Gregory Rodriguez — Desarrollo Full-Stack, Aplicaciones de Escritorio y Software a Medida (Argentina, GMT-3)
 - **Canales configurados:** `glrd4726ml@gmail.com` · `https://github.com/Kniball4726`
 - **Fecha de creación:** 2026-12-05
-- **Estado actual:** Spec 011 implementada, refactorizada y verificada en verde (`typecheck`, 51 pruebas unitarias/integración y `build`).
+- **Estado actual:** Spec 012 implementada, refactorizada y verificada en verde (`typecheck`, 51 pruebas unitarias/integración y `build`).
 
 ## Decisiones clave (ADR resumido)
 
@@ -32,6 +32,7 @@ Registro persistente de decisiones arquitectónicas, contexto del dominio y apre
 | 2026-12-06 | Iconografía CAD en Servicios y coreografía 3D reactiva al scroll (`Spec 009`) | Dar anclaje visual instantáneo a cada pilar de servicio y convertir la escena Three.js en hilo conductor narrativo sincronizado con sección activa y scroll respetando `prefers-reduced-motion` | Nuevos módulos `ServiceIcon`, `domain/sceneChoreography.ts`, `services/three/sceneMotionState.ts` y `bindSceneWindowEvents` en `viewportSizing.ts`; integración `activeSection -> FuturisticBackdrop` |
 | 2026-12-06 | Sección de Trabajo Destacado y Proyectos `#proyectos` (`Spec 010`) | Sumar prueba tangible y honesta enlazada al repositorio personal (`https://github.com/kniball4726`) con catálogo extensible sin tocar UI | Nuevos módulos `domain/projects.ts`, `data/projects.ts`, `ProjectsSection`, `FeaturedProjectCard`, `ProjectSchematic`, `UpcomingProjectsCard`, componente compartido `TechTagList` y enlace `#proyectos` en navegación |
 | 2026-12-06 | Identidad externa: Favicon SVG, `theme-color` y Open Graph (`Spec 011`) | Completar identidad visual en pestañas del navegador y previsualizaciones sociales (WhatsApp, LinkedIn, X) sin requerir dominio previo | Nuevos activos `public/favicon.svg` y `public/og-card.png` (`1200×630`), metadatos Open Graph / Twitter Card / `theme-color` dual en `index.html` y validación pura en `domain/siteMetadata.ts` |
+| 2026-12-06 | Remediación UX/UI y WCAG 2.2 AA (`Spec 012`) | Corregir todos los hallazgos de la auditoría en vivo (foco oculto bajo header WCAG 2.4.11, orden de validación en formulario, subtítulo truncado en header, equilibrio sticky en `#proyectos`/`#contacto`, contraste sobre wireframe 3D y targets táctiles `44px`) | Tokens `--header-offset` y `--color-reading-scrim`, `INQUIRY_FIELD_ORDER` en `domain/inquiryForm.ts`, `.skipLink` fijo, `scroll-padding-top`, columnas sticky en desktop y limpieza CSS |
 
 ## Aprendizajes y notas operativas
 

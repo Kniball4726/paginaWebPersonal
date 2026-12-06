@@ -10,7 +10,7 @@ import styles from './SiteHeader.module.css';
 
 interface SiteHeaderProps {
   readonly brandLabel: string;
-  readonly role: string;
+  readonly role?: string;
   readonly primaryCta: PrimaryCta;
   readonly theme: ThemeMode;
   readonly onToggleTheme: () => void;
@@ -21,7 +21,6 @@ const MOBILE_NAV_ID = 'mobile-nav-panel';
 
 export function SiteHeader({
   brandLabel,
-  role,
   primaryCta,
   theme,
   onToggleTheme,
@@ -41,7 +40,6 @@ export function SiteHeader({
               <span className={styles.brandMark} aria-hidden="true" />
               <span>{brandLabel}</span>
             </a>
-            <span className={styles.role}>{role}</span>
           </div>
 
           <div className={styles.controls}>

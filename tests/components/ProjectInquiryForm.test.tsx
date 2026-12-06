@@ -9,13 +9,14 @@ describe('components/ProjectInquiryForm', () => {
     render(<ProjectInquiryForm recipientEmail="glrd4726ml@gmail.com" />);
 
     const nameInput = screen.getByLabelText(/nombre completo/i);
+    const detailsInput = screen.getByLabelText(/cuéntame sobre el proyecto/i);
     await user.click(nameInput);
     await user.tab();
     expect(nameInput).toHaveAttribute('aria-invalid', 'true');
 
     await user.click(screen.getByRole('button', { name: /enviar consulta/i }));
 
-    expect(nameInput).toHaveFocus();
+    expect(detailsInput).toHaveFocus();
     expect(screen.getByText(/revisa los 3 campos marcados/i)).toBeInTheDocument();
 
     await user.type(nameInput, 'Martín Gómez');

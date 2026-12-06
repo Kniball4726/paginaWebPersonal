@@ -39,7 +39,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
   gap: clamp(1.1rem, 2.6vw, 1.6rem);
-  align-items: stretch;
+  align-items: start;
 }
 
 .catalogGrid {
