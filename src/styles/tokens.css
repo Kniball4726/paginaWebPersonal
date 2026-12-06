@@ -6,6 +6,11 @@
   --color-surface-elevated: #162033;
   --color-surface-glass: rgba(15, 22, 35, 0.78);
   --color-reading-scrim: color-mix(in srgb, var(--color-bg) 80%, transparent);
+  --gradient-reading-scrim: radial-gradient(
+    ellipse 95% 95% at 32% 45%,
+    var(--color-reading-scrim) 52%,
+    transparent 100%
+  );
   --color-form-surface: rgba(11, 17, 29, 0.42);
   --color-input-bg: rgba(9, 13, 20, 0.32);
   --color-input-bg-focus: rgba(15, 22, 35, 0.56);
@@ -70,6 +75,11 @@
   --color-surface-elevated: #e8eef6;
   --color-surface-glass: rgba(255, 255, 255, 0.84);
   --color-reading-scrim: color-mix(in srgb, var(--color-bg) 84%, transparent);
+  --gradient-reading-scrim: radial-gradient(
+    ellipse 95% 95% at 32% 45%,
+    var(--color-reading-scrim) 52%,
+    transparent 100%
+  );
   --color-form-surface: rgba(255, 255, 255, 0.54);
   --color-input-bg: rgba(255, 255, 255, 0.58);
   --color-input-bg-focus: rgba(255, 255, 255, 0.88);

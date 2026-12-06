@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   DEVELOPMENT_TYPE_OPTIONS,
   getResponseExpectation,
@@ -16,6 +17,7 @@ interface ProjectFieldsGroupProps {
   readonly fieldIds: Readonly<Record<InquiryFieldName, string>>;
   readonly values: ProjectInquiryValues;
   readonly errors: InquiryFieldErrors;
+  readonly errorSummary?: ReactNode;
   readonly onChange: <K extends InquiryFieldName>(
     field: K,
     value: ProjectInquiryValues[K],
@@ -27,6 +29,7 @@ export function ProjectFieldsGroup({
   fieldIds,
   values,
   errors,
+  errorSummary,
   onChange,
   onBlur,
 }: ProjectFieldsGroupProps) {
@@ -65,6 +68,8 @@ export function ProjectFieldsGroup({
         {getResponseExpectation(values)}
       </p>
 
+      {errorSummary}
+
       <FormField
         id={fieldIds.preferredStack}
         label="Stack o tecnologías preferidas"
@@ -79,7 +84,7 @@ export function ProjectFieldsGroup({
           required={isStackRequired}
           aria-required={isStackRequired || undefined}
           className={styles.control}
-          placeholder="Ej. React + Node, Python, C#/.NET, Electron, Go"
+          placeholder="Ej. React, Python, .NET, Go"
           value={values.preferredStack}
           onChange={(event) => onChange('preferredStack', event.target.value)}
           onBlur={() => onBlur('preferredStack')}

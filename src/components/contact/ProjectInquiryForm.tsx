@@ -55,6 +55,14 @@ export function ProjectInquiryForm({
     }
   }
 
+  const errorSummaryNode =
+    hasSubmittedOnce && errorCount > 0 ? (
+      <p className={styles.errorSummary} role="alert">
+        Revisa {errorCount === 1 ? 'el campo marcado' : `los ${errorCount} campos marcados`} antes
+        de enviar tu consulta.
+      </p>
+    ) : null;
+
   return (
     <div className={styles.glassFrame}>
       {submittedValues && deliveryMode ? (
@@ -72,6 +80,7 @@ export function ProjectInquiryForm({
             fieldIds={FIELD_DOM_IDS}
             values={values}
             errors={visibleErrors}
+            errorSummary={errorSummaryNode}
             onChange={setFieldValue}
             onBlur={markFieldBlurred}
           />
@@ -82,13 +91,6 @@ export function ProjectInquiryForm({
             onChange={setFieldValue}
             onBlur={markFieldBlurred}
           />
-
-          {hasSubmittedOnce && errorCount > 0 ? (
-            <p className={styles.errorSummary} role="alert">
-              Revisa {errorCount === 1 ? 'el campo marcado' : `los ${errorCount} campos marcados`}{' '}
-              antes de enviar tu consulta.
-            </p>
-          ) : null}
 
           <div className={styles.submitRow}>
             <button

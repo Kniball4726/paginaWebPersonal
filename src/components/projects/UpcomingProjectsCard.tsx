@@ -4,6 +4,7 @@ import styles from './UpcomingProjectsCard.module.css';
 
 interface UpcomingProjectsCardProps {
   readonly githubHref: string;
+  readonly layout?: 'sidebar' | 'banner';
 }
 
 const UPCOMING_FOCUS_ITEMS: readonly string[] = [
@@ -12,9 +13,17 @@ const UPCOMING_FOCUS_ITEMS: readonly string[] = [
   'Herramientas de automatización e integraciones a medida de código abierto',
 ];
 
-export function UpcomingProjectsCard({ githubHref }: UpcomingProjectsCardProps) {
+export function UpcomingProjectsCard({
+  githubHref,
+  layout = 'sidebar',
+}: UpcomingProjectsCardProps) {
+  const isBanner = layout === 'banner';
+
   return (
-    <aside className={styles.card} aria-labelledby="upcoming-projects-heading">
+    <aside
+      className={`${styles.card} ${isBanner ? styles.banner : styles.sidebar}`}
+      aria-labelledby="upcoming-projects-heading"
+    >
       <div className={styles.body}>
         <span className={styles.badge}>En desarrollo activo</span>
         <h3 id="upcoming-projects-heading" className={styles.title}>
@@ -24,20 +33,23 @@ export function UpcomingProjectsCard({ githubHref }: UpcomingProjectsCardProps) 
           Actualmente estoy construyendo y documentando nuevos proyectos públicos en mi repositorio
           personal. Puedes seguir el avance en GitHub o escribirme si tienes un desarrollo en mente.
         </p>
+      </div>
+
+      <div className={styles.complement}>
         <FeatureList
           items={UPCOMING_FOCUS_ITEMS}
           density="compact"
           className={styles.focusList}
         />
-      </div>
 
-      <div className={styles.footer}>
-        <SafeLink className={styles.githubLink} href={githubHref} external>
-          Explorar GitHub (@kniball4726)
-        </SafeLink>
-        <SafeLink className={styles.contactLink} href="#contacto">
-          Proponer un proyecto
-        </SafeLink>
+        <div className={styles.footer}>
+          <SafeLink className={styles.githubLink} href={githubHref} external>
+            Explorar GitHub (@kniball4726)
+          </SafeLink>
+          <SafeLink className={styles.contactLink} href="#contacto">
+            Proponer un proyecto
+          </SafeLink>
+        </div>
       </div>
     </aside>
   );

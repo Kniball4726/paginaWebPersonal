@@ -207,15 +207,56 @@ describe('pages/HomePage', () => {
       'aria-hidden',
       'true',
     );
+    expect(screen.getByTestId('project-schematic-system-architecture')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
+    expect(screen.getByTestId('project-schematic-desktop-tool')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
 
-    const repoLink = screen.getByRole('link', { name: /ver código en github/i });
-    expect(repoLink).toHaveAttribute('href', 'https://github.com/kniball4726');
-    expect(repoLink).toHaveAttribute('rel', 'noopener noreferrer');
+    const siteRepoLink = screen.getByRole('link', {
+      name: /ver código de sitio personal y sistema de diseño óptico en github/i,
+    });
+    expect(siteRepoLink).toHaveAttribute('href', 'https://github.com/kniball4726');
+    expect(siteRepoLink).toHaveAttribute('rel', 'noopener noreferrer');
 
-    const similarLink = screen.getByRole('link', { name: /quiero algo similar/i });
-    expect(similarLink).toHaveAttribute('href', '#contacto');
-    fireEvent.click(similarLink);
-    expect(screen.getByRole('radio', { name: /aplicaciones web/i })).toBeChecked();
+    const apiRepoLink = screen.getByRole('link', {
+      name: /ver código de depopasteurapi/i,
+    });
+    expect(apiRepoLink).toHaveAttribute('href', 'https://github.com/Kniball4726/DepoPasteurAPI');
+    expect(apiRepoLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const desktopRepoLink = screen.getByRole('link', {
+      name: /ver código de stockagent/i,
+    });
+    expect(desktopRepoLink).toHaveAttribute('href', 'https://github.com/Kniball4726/Agentes');
+    expect(desktopRepoLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const similarApiLink = screen.getByRole('link', {
+      name: /consultar un proyecto similar a depopasteurapi/i,
+    });
+    expect(similarApiLink).toHaveAttribute('href', '#contacto');
+    fireEvent.click(similarApiLink);
+    expect(screen.getByRole('radio', { name: /software a medida/i })).toBeChecked();
+
+    const similarDesktopLink = screen.getByRole('link', {
+      name: /consultar un proyecto similar a stockagent/i,
+    });
+    fireEvent.click(similarDesktopLink);
+    expect(screen.getByRole('radio', { name: /aplicaciones de escritorio/i })).toBeChecked();
+
+    const detailToggles = screen.getAllByText(/ver arquitectura y detalles/i);
+    expect(detailToggles).toHaveLength(3);
+    const firstDetails = detailToggles[0]?.closest('details');
+    expect(firstDetails).not.toBeNull();
+    expect(firstDetails).not.toHaveAttribute('open');
+
+    if (detailToggles[0]) {
+      fireEvent.click(detailToggles[0]);
+      expect(firstDetails).toHaveAttribute('open');
+    }
 
     expect(
       screen.getByRole('heading', { level: 3, name: /más repositorios en construcción/i }),

@@ -8,9 +8,27 @@ import {
 } from '../../src/domain/projects';
 
 describe('domain/projects', () => {
-  it('valida el catálogo real apuntando al repositorio personal de GitHub', () => {
+  it('valida el catálogo real con los 3 pilares (sitio personal, DepoPasteurAPI y StockAgent) sin marcas de terceros', () => {
     expect(validateProjectCatalog(featuredProjects)).toEqual({ valid: true });
+    expect(featuredProjects).toHaveLength(3);
+    expect(featuredProjects.map((project) => project.category)).toEqual([
+      'web',
+      'custom',
+      'desktop',
+    ]);
     expect(featuredProjects[0]?.repositoryUrl).toBe(PERSONAL_GITHUB_URL);
+
+    const apiProject = featuredProjects.find((project) => project.id === 'depo-pasteur-api');
+    expect(apiProject?.visualVariant).toBe('system-architecture');
+    expect(apiProject?.repositoryUrl).toBe('https://github.com/Kniball4726/DepoPasteurAPI');
+
+    const desktopProject = featuredProjects.find((project) => project.id === 'stock-agent');
+    expect(desktopProject?.visualVariant).toBe('desktop-tool');
+    expect(desktopProject?.repositoryUrl).toBe('https://github.com/Kniball4726/Agentes');
+
+    const serialized = JSON.stringify(featuredProjects);
+    expect(serialized).not.toMatch(/web\s*supplements|ultratech/i);
+
     expect(getProjectStatusLabel('live')).toBe('En producción');
     expect(getProjectStatusLabel('in-progress')).toBe('En desarrollo');
   });

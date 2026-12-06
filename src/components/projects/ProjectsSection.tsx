@@ -10,12 +10,23 @@ interface ProjectsSectionProps {
   readonly onSelectCategory?: (category: ServiceCategory) => void;
 }
 
+function resolveProjectsGridClass(projectCount: number): string | undefined {
+  if (projectCount <= 1) {
+    return styles.asymmetricGrid;
+  }
+  if (projectCount === 2) {
+    return styles.twoColumnGrid;
+  }
+  return styles.threeColumnGrid;
+}
+
 export function ProjectsSection({
   projects,
   githubHref,
   onSelectCategory,
 }: ProjectsSectionProps) {
   const isSingleFeatured = projects.length === 1;
+  const gridClassName = resolveProjectsGridClass(projects.length);
 
   return (
     <section id="proyectos" className={styles.section} aria-labelledby="projects-heading">
@@ -29,7 +40,7 @@ export function ProjectsSection({
         </p>
       </div>
 
-      <div className={isSingleFeatured ? styles.asymmetricGrid : styles.catalogGrid}>
+      <div className={gridClassName}>
         {projects.map((project) => (
           <FeaturedProjectCard
             key={project.id}
@@ -37,7 +48,10 @@ export function ProjectsSection({
             onSelectCategory={onSelectCategory}
           />
         ))}
-        <UpcomingProjectsCard githubHref={githubHref} />
+        <UpcomingProjectsCard
+          githubHref={githubHref}
+          layout={isSingleFeatured ? 'sidebar' : 'banner'}
+        />
       </div>
     </section>
   );

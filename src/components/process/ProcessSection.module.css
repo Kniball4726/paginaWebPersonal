@@ -21,6 +21,8 @@
 .headerCopy {
   display: grid;
   gap: 0.7rem;
+  padding: 0.25rem 0;
+  background: var(--gradient-reading-scrim);
 }
 
 .heading {
@@ -118,11 +120,8 @@
 .stepBody {
   display: grid;
   gap: 0.55rem;
-  padding: 0.6rem 0.75rem;
-  margin-left: -0.75rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-reading-scrim);
-  backdrop-filter: blur(6px);
+  padding: 0.35rem 0.5rem 0.5rem 0;
+  background: var(--gradient-reading-scrim);
 }
 
 .title {
@@ -172,8 +171,7 @@
   }
 
   .stepBody {
-    margin-left: 0;
-    padding: 0.35rem 0.65rem 1.75rem;
+    padding: 0.25rem 0.35rem 1.75rem 0;
   }
 
   .step:last-child .stepBody {
