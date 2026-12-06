@@ -1,0 +1,119 @@
+.band {
+  margin-top: clamp(1.1rem, 2.4vw, 1.5rem);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 1px solid var(--color-border-strong);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--color-form-surface);
+  backdrop-filter: blur(16px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-theme);
+}
+
+.band:hover,
+.band:focus-within {
+  border-color: var(--color-accent);
+}
+
+.copyColumn {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2.6vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.summary {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--color-ink-secondary);
+  max-width: 44ch;
+}
+
+.inquiryLink {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.inquiryLink:hover {
+  color: var(--color-accent-hover);
+  border-bottom-color: currentColor;
+}
+
+.matrixColumn {
+  min-width: 0;
+}
+
+.groupsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.5rem;
+}
+
+.group {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.group:nth-child(-n + 2) {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.groupLabel {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+@media (max-width: 900px) {
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .summary {
+    max-width: 60ch;
+  }
+}
+
+@media (max-width: 560px) {
+  .groupsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .group:nth-child(2) {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+}

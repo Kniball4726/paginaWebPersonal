@@ -1,0 +1,108 @@
+:root,
+[data-theme='dark'] {
+  /* Modo oscuro — Obsidiana Óptica (contraste >= 4.5:1) */
+  --color-bg: #090d14;
+  --color-surface: #0f1623;
+  --color-surface-elevated: #162033;
+  --color-surface-glass: rgba(15, 22, 35, 0.78);
+  --color-form-surface: rgba(11, 17, 29, 0.42);
+  --color-input-bg: rgba(9, 13, 20, 0.32);
+  --color-input-bg-focus: rgba(15, 22, 35, 0.56);
+  --color-input-border: rgba(148, 179, 214, 0.5);
+  --color-input-placeholder: #8ca0bc;
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(248, 113, 113, 0.12);
+  --color-ink: #ecf2fa;
+  --color-ink-secondary: #a5b6ce;
+  --color-ink-muted: #8a9db8;
+  --color-border: rgba(148, 179, 214, 0.16);
+  --color-border-strong: rgba(148, 179, 214, 0.34);
+
+  /* Acento óptico cian-azur */
+  --color-accent: #38bdf8;
+  --color-accent-hover: #67d1fb;
+  --color-accent-ink: #04131c;
+  --color-accent-soft: rgba(56, 189, 248, 0.14);
+  --color-focus-ring: #67d1fb;
+
+  /* Atmósfera arquitectónica */
+  --color-grid-line: rgba(148, 179, 214, 0.055);
+  --color-zenith-glow: rgba(56, 189, 248, 0.13);
+  --color-orbital-stroke: rgba(56, 189, 248, 0.34);
+  --color-orbital-subtle: rgba(148, 179, 214, 0.18);
+
+  /* Tonos de disponibilidad */
+  --color-tone-positive-bg: rgba(16, 185, 129, 0.14);
+  --color-tone-positive-ink: #6ee7b7;
+  --color-tone-positive-dot: #34d399;
+
+  --color-tone-caution-bg: rgba(245, 158, 11, 0.15);
+  --color-tone-caution-ink: #fcd34d;
+  --color-tone-caution-dot: #fbbf24;
+
+  --color-tone-neutral-bg: rgba(148, 163, 184, 0.16);
+  --color-tone-neutral-ink: #cbd5e1;
+  --color-tone-neutral-dot: #94a3b8;
+
+  /* Tipografía geométrica de precisión */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Escalas y geometría */
+  --container-max: 72rem;
+  --gutter: clamp(1rem, 4vw, 2.75rem);
+  --gutter-left: max(var(--gutter), env(safe-area-inset-left));
+  --gutter-right: max(var(--gutter), env(safe-area-inset-right));
+  --radius-sm: 0.45rem;
+  --radius-md: 1rem;
+  --radius-pill: 9999px;
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-theme: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='light'] {
+  /* Modo claro — Porcelana Titanio (contraste >= 4.5:1) */
+  --color-bg: #f3f6fa;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #e8eef6;
+  --color-surface-glass: rgba(255, 255, 255, 0.84);
+  --color-form-surface: rgba(255, 255, 255, 0.54);
+  --color-input-bg: rgba(255, 255, 255, 0.58);
+  --color-input-bg-focus: rgba(255, 255, 255, 0.88);
+  --color-input-border: rgba(15, 31, 56, 0.44);
+  --color-input-placeholder: #50637d;
+  --color-danger: #b91c1c;
+  --color-danger-bg: rgba(185, 28, 28, 0.08);
+  --color-ink: #0b1320;
+  --color-ink-secondary: #384960;
+  --color-ink-muted: #4b5d77;
+  --color-border: rgba(15, 31, 56, 0.12);
+  --color-border-strong: rgba(15, 31, 56, 0.26);
+
+  /* Acento óptico cobalto */
+  --color-accent: #0369a1;
+  --color-accent-hover: #075985;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: rgba(3, 105, 161, 0.1);
+  --color-focus-ring: #0369a1;
+
+  /* Atmósfera arquitectónica */
+  --color-grid-line: rgba(15, 31, 56, 0.048);
+  --color-zenith-glow: rgba(3, 105, 161, 0.09);
+  --color-orbital-stroke: rgba(3, 105, 161, 0.32);
+  --color-orbital-subtle: rgba(15, 31, 56, 0.14);
+
+  /* Tonos de disponibilidad */
+  --color-tone-positive-bg: #e1f6ee;
+  --color-tone-positive-ink: #0a5738;
+  --color-tone-positive-dot: #10b981;
+
+  --color-tone-caution-bg: #fef3d8;
+  --color-tone-caution-ink: #7c4704;
+  --color-tone-caution-dot: #d97706;
+
+  --color-tone-neutral-bg: #e6ecf4;
+  --color-tone-neutral-ink: #384960;
+  --color-tone-neutral-dot: #64748b;
+}

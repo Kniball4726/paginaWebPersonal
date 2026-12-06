@@ -1,0 +1,57 @@
+.section {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4.5vw, 3rem) var(--gutter-right) clamp(2.5rem, 6vw, 4.25rem)
+    var(--gutter-left);
+  scroll-margin-top: 5.25rem;
+}
+
+.header {
+  padding-top: clamp(1.75rem, 4vw, 2.25rem);
+  border-top: 1px solid var(--color-border);
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.4rem);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.5vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--color-ink);
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.intro {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.8vw, 1.02rem);
+  line-height: 1.62;
+  color: var(--color-ink-secondary);
+  max-width: 62ch;
+}
+
+.asymmetricGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+  gap: clamp(1.1rem, 2.6vw, 1.6rem);
+  align-items: stretch;
+}
+
+.catalogGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.1rem, 2.6vw, 1.6rem);
+  align-items: stretch;
+}
+
+@media (max-width: 960px) {
+  .asymmetricGrid,
+  .catalogGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

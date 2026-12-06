@@ -1,0 +1,39 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.default {
+  gap: 0.75rem;
+}
+
+.compact {
+  gap: 0.55rem;
+}
+
+.item {
+  position: relative;
+  padding-left: 1.2rem;
+  line-height: 1.55;
+  color: var(--color-ink-secondary);
+}
+
+.default .item {
+  font-size: 0.975rem;
+}
+
+.compact .item {
+  font-size: 0.91rem;
+}
+
+.item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 0.5rem;
+  height: 1.5px;
+  background-color: var(--color-accent);
+}

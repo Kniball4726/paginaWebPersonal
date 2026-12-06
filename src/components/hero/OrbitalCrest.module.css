@@ -1,0 +1,34 @@
+.graphic {
+  width: clamp(4rem, 12vw, 5.5rem);
+  height: clamp(4rem, 12vw, 5.5rem);
+  flex-shrink: 0;
+}
+
+.ringOuter {
+  stroke: var(--color-orbital-subtle);
+  stroke-width: 1;
+}
+
+.ringOrbit {
+  stroke: var(--color-orbital-stroke);
+  stroke-width: 1.25;
+}
+
+.ringSubtle {
+  stroke: var(--color-orbital-subtle);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.axis {
+  stroke: var(--color-orbital-subtle);
+  stroke-width: 0.8;
+}
+
+.coreNode {
+  fill: var(--color-accent);
+}
+
+.satelliteNode {
+  fill: var(--color-ink);
+}
