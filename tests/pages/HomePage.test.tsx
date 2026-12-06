@@ -139,6 +139,9 @@ describe('pages/HomePage', () => {
     expect(githubLink).toHaveAttribute('href', 'https://github.com/Kniball4726');
     expect(githubLink).toHaveAttribute('target', '_blank');
     expect(githubLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const discoveryLink = within(footer).getByRole('link', { name: /acta presencial/i });
+    expect(discoveryLink).toHaveAttribute('href', '?vista=levantamiento');
   });
 
   it('muestra la sección de servicios con web, escritorio, software a medida y stack a elección', () => {
@@ -219,7 +222,10 @@ describe('pages/HomePage', () => {
     const siteRepoLink = screen.getByRole('link', {
       name: /ver código de sitio personal y sistema de diseño óptico en github/i,
     });
-    expect(siteRepoLink).toHaveAttribute('href', 'https://github.com/kniball4726');
+    expect(siteRepoLink).toHaveAttribute(
+      'href',
+      'https://github.com/Kniball4726/paginaWebPersonal',
+    );
     expect(siteRepoLink).toHaveAttribute('rel', 'noopener noreferrer');
 
     const apiRepoLink = screen.getByRole('link', {

@@ -3,6 +3,8 @@ import indexHtml from '../../index.html?raw';
 import faviconSvg from '../../public/favicon.svg?raw';
 import {
   parsePngDimensions,
+  resolveCanonicalUrl,
+  resolveOgImageUrl,
   SITE_METADATA,
   validateHtmlHeadMetadata,
 } from '../../src/domain/siteMetadata';
@@ -19,7 +21,9 @@ function createPngHeader(width: number, height: number): Uint8Array {
 }
 
 describe('domain/siteMetadata', () => {
-  it('valida todas las etiquetas de identidad externa y Open Graph en index.html', () => {
+  it('valida todas las etiquetas de identidad externa y Open Graph absolutas en index.html', () => {
+    expect(resolveCanonicalUrl()).toBe('https://paginawebpersonal.onrender.com/');
+    expect(resolveOgImageUrl()).toBe('https://paginawebpersonal.onrender.com/og-card.png');
     expect(validateHtmlHeadMetadata(indexHtml)).toEqual({ valid: true });
 
     const invalid = validateHtmlHeadMetadata('<html><head><title>Incompleto</title></head></html>');

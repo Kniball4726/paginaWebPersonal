@@ -78,3 +78,12 @@ select {
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0b1320 !important;
+  }
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { featuredProjects, PERSONAL_GITHUB_URL } from '../../src/data/projects';
+import { featuredProjects } from '../../src/data/projects';
 import {
   assertValidProjectCatalog,
   getProjectStatusLabel,
@@ -16,7 +16,9 @@ describe('domain/projects', () => {
       'custom',
       'desktop',
     ]);
-    expect(featuredProjects[0]?.repositoryUrl).toBe(PERSONAL_GITHUB_URL);
+    expect(featuredProjects[0]?.repositoryUrl).toBe(
+      'https://github.com/Kniball4726/paginaWebPersonal',
+    );
 
     const apiProject = featuredProjects.find((project) => project.id === 'depo-pasteur-api');
     expect(apiProject?.visualVariant).toBe('system-architecture');

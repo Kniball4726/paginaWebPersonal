@@ -1,0 +1,143 @@
+.box {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  break-inside: avoid;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.clearButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-ink-secondary);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.clearButton:hover {
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.padWrap {
+  position: relative;
+  border: 1px dashed #94a3b8;
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 7.75rem;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.baseline {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1.85rem;
+  height: 1px;
+  background-color: #cbd5e1;
+  pointer-events: none;
+}
+
+.padHint {
+  display: block;
+  padding: 0.2rem 0.75rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #4b5d77;
+  text-align: center;
+}
+
+.metaFields {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.rowTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-ink-secondary);
+}
+
+.input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 480px) {
+  .rowTwo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .box {
+    background: #ffffff !important;
+    border: 1px solid #94a3b8 !important;
+  }
+
+  .title,
+  .label {
+    color: #0b1320 !important;
+  }
+
+  .clearButton {
+    display: none !important;
+  }
+
+  .input {
+    background: #ffffff !important;
+    color: #0b1320 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #64748b !important;
+    border-radius: 0 !important;
+    padding: 0.25rem 0 !important;
+    min-height: 1.8rem !important;
+  }
+}

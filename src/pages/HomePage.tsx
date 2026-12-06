@@ -34,6 +34,7 @@ interface HomePageProps {
   readonly deliverInquiry?: InquiryDeliveryFn;
   readonly initialTheme?: ThemeMode;
   readonly themeStorage?: ThemeStorageAdapter;
+  readonly onOpenDiscovery?: () => void;
 }
 
 export function HomePage({
@@ -45,6 +46,7 @@ export function HomePage({
   deliverInquiry,
   initialTheme,
   themeStorage,
+  onOpenDiscovery,
 }: HomePageProps) {
   const { theme, toggleTheme } = useTheme({
     initialTheme,
@@ -88,7 +90,11 @@ export function HomePage({
             deliverInquiry={deliverInquiry}
           />
         </main>
-        <SiteFooter ownerName={profile.name} socialLinks={profile.socialLinks} />
+        <SiteFooter
+          ownerName={profile.name}
+          socialLinks={profile.socialLinks}
+          onOpenDiscovery={onOpenDiscovery}
+        />
       </div>
     </div>
   );

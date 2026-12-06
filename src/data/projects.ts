@@ -26,7 +26,7 @@ export const featuredProjects: readonly ProjectCaseStudy[] = assertValidProjectC
       'Asistente interactivo de consulta con envío remoto configurable y fallback local seguro',
     ],
     stack: ['React 19', 'TypeScript', 'Three.js', 'CSS Modules', 'Vitest'],
-    repositoryUrl: PERSONAL_GITHUB_URL,
+    repositoryUrl: 'https://github.com/Kniball4726/paginaWebPersonal',
   },
   {
     id: 'depo-pasteur-api',

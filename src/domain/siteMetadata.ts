@@ -4,6 +4,7 @@ export interface PngDimensions {
 }
 
 export interface SiteMetadataSpec {
+  readonly siteUrl: string;
   readonly title: string;
   readonly description: string;
   readonly siteName: string;
@@ -22,6 +23,7 @@ export type SiteMetadataValidationResult =
   | { readonly valid: false; readonly errors: readonly string[] };
 
 export const SITE_METADATA: SiteMetadataSpec = {
+  siteUrl: 'https://paginawebpersonal.onrender.com',
   title: 'Gregory Rodriguez — Desarrollo de Software, Web y Escritorio',
   description:
     'Gregory Rodriguez — Desarrollo de aplicaciones web, aplicaciones de escritorio y software a medida en el stack que prefieras, desde Argentina.',
@@ -35,6 +37,20 @@ export const SITE_METADATA: SiteMetadataSpec = {
   themeColorDark: '#090d14',
   themeColorLight: '#f3f6fa',
 };
+
+function normalizeSiteOrigin(siteUrl: string): string {
+  return siteUrl.replace(/\/+$/, '');
+}
+
+export function resolveCanonicalUrl(spec: SiteMetadataSpec = SITE_METADATA): string {
+  return `${normalizeSiteOrigin(spec.siteUrl)}/`;
+}
+
+export function resolveOgImageUrl(spec: SiteMetadataSpec = SITE_METADATA): string {
+  const origin = normalizeSiteOrigin(spec.siteUrl);
+  const path = spec.ogImagePath.startsWith('/') ? spec.ogImagePath : `/${spec.ogImagePath}`;
+  return `${origin}${path}`;
+}
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a] as const;
 
@@ -78,16 +94,19 @@ function buildRequiredHeadPatterns(
   spec: SiteMetadataSpec,
 ): ReadonlyArray<readonly [string, RegExp]> {
   const favicon = escapeRegExp(spec.faviconPath);
-  const ogImage = escapeRegExp(spec.ogImagePath);
+  const canonical = escapeRegExp(resolveCanonicalUrl(spec));
+  const ogImage = escapeRegExp(resolveOgImageUrl(spec));
   const darkColor = escapeRegExp(spec.themeColorDark);
   const lightColor = escapeRegExp(spec.themeColorLight);
   const locale = escapeRegExp(spec.locale);
 
   return [
     ['favicon SVG', new RegExp(`<link[^>]+rel="icon"[^>]+href="${favicon}"`, 'i')],
+    ['canonical', new RegExp(`<link[^>]+rel="canonical"[^>]+href="${canonical}"`, 'i')],
     ['theme-color oscuro', new RegExp(`<meta[^>]+name="theme-color"[^>]+${darkColor}`, 'i')],
     ['theme-color claro', new RegExp(`<meta[^>]+name="theme-color"[^>]+${lightColor}`, 'i')],
     ['og:type', /<meta[^>]+property="og:type"[^>]+content="website"/i],
+    ['og:url', new RegExp(`<meta[^>]+property="og:url"[^>]+content="${canonical}"`, 'i')],
     ['og:locale', new RegExp(`<meta[^>]+property="og:locale"[^>]+content="${locale}"`, 'i')],
     ['og:title', /<meta[^>]+property="og:title"[^>]+content="[^"]+"/i],
     ['og:description', /<meta[^>]+property="og:description"[^>]+content="[^"]+"/i],
